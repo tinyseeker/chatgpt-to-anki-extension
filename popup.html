@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>ChatGPT to Anki</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1>ChatGPT to Anki</h1>
+
+    <div class="extraction-controls">
+      <div class="mode-selector">
+        <label>Extract:</label>
+        <select id="extractMode">
+          <option value="last">Last Q&A Only</option>
+          <option value="full">Full Conversation</option>
+        </select>
+      </div>
+      <button id="extractBtn">Extract</button>
+    </div>
+
+    <div id="status" class="status"></div>
+
+    <div id="exportOptions" class="export-options" style="display: none;">
+      <div class="option-group">
+        <label for="deckSelect">Deck:</label>
+        <select id="deckSelect">
+          <option value="">Loading decks...</option>
+        </select>
+      </div>
+
+      <div class="option-group">
+        <label for="tagsInput">Tags (optional):</label>
+        <input type="text" id="tagsInput" placeholder="e.g., chatgpt, programming">
+        <span class="help-text">Separate tags with commas</span>
+      </div>
+
+      <div class="export-actions">
+        <button id="exportBtn" disabled>Export to Anki</button>
+        <button id="csvBtn" class="secondary">Download CSV</button>
+      </div>
+    </div>
+
+    <div id="flashcards" class="flashcards-container"></div>
+  </div>
+
+  <script src="ankiconnect.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
